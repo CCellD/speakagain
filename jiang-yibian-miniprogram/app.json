@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "pages/train/train",
+    "pages/record/record",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "navigationBarTitleText": "讲一遍",
+    "navigationBarBackgroundColor": "#faf5ec",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#efe7d8",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#b3a99c",
+    "selectedColor": "#4a4038",
+    "backgroundColor": "#fffdf8",
+    "borderStyle": "white",
+    "list": [
+      {"pagePath": "pages/train/train", "text": "训练"},
+      {"pagePath": "pages/record/record", "text": "记录"},
+      {"pagePath": "pages/mine/mine", "text": "我的"}
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

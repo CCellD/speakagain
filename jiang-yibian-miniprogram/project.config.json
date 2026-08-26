@@ -1,0 +1,10 @@
+{
+  "description": "讲一遍：把看过的内容讲成自己的知识",
+  "packOptions": { "ignore": [] },
+  "setting": { "urlCheck": false, "es6": true, "enhance": true, "minified": true, "postcss": true, "minifyWXSS": true, "minifyWXML": true },
+  "compileType": "miniprogram",
+  "libVersion": "3.7.3",
+  "appid": "touristappid",
+  "projectname": "jian-yibian-miniprogram",
+  "condition": {}
+}

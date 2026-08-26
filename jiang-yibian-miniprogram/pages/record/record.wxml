@@ -1,0 +1,8 @@
+<view class="page">
+  <view class="topbar"><view class="brand"><text class="brand-title">讲一遍</text><image class="logo-dog" src="/assets/dog1.png" mode="contain" /></view><view class="subtitle">每天 5 分钟，看完<text class="underline">讲一遍</text>就记住。</view></view>
+  <view class="content">
+    <view class="card"><view class="card-title">我的训练记录</view><view class="card-copy">每一次讲出来，都会变成真正属于你的知识。</view><view class="record-list"><view wx:if="{{!records.length}}" class="empty">完成第一次复述后，这里会出现你的训练记录。</view><block wx:for="{{records}}" wx:key="date"><view class="record-item"><view><view class="record-date">{{item.date}}</view><view class="record-meta">{{item.title}}</view></view><view class="record-score">{{item.score}}</view></view></block></view></view>
+    <view class="card"><view class="card-title">本月训练日历</view><view class="calendar"><block wx:for="{{weekdays}}" wx:key="item"><view class="weekday">{{item}}</view></block><block wx:for="{{calendar}}" wx:key="index"><view class="day {{item.done ? 'done' : ''}} {{item.today ? 'today' : ''}}">{{item.day}}</view></block></view></view>
+    <view class="card"><view class="card-title">能力画像</view><view class="card-copy">根据最近的复述结果，看看自己正在变强的地方。</view><block wx:for="{{dimensions}}" wx:key="name"><view class="dimension"><view class="dimension-name">{{item.name}}</view><view class="dimension-track"><view class="dimension-fill" style="width: {{item.score * 10}}%;"></view></view><view class="dimension-value">{{item.score}}分</view></view></block></view>
+  </view>
+</view>

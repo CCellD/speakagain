@@ -1,0 +1,65 @@
+<view class="page">
+  <view class="topbar">
+    <view class="brand"><text class="brand-title">讲一遍</text><image class="logo-dog" src="/assets/dog1.png" mode="contain" /></view>
+    <view class="subtitle">每天 5 分钟，看完<text class="underline">讲一遍</text>就记住。</view>
+  </view>
+
+  <view class="content">
+    <view class="hero">
+      <view class="hero-title">看了很多，<br />说不出来?</view>
+      <view class="hero-highlight">讲一遍，它才真的是你的。</view>
+      <view class="hero-copy">用自己的话讲一遍，是最快让知识变成你自己的方式。</view>
+      <view class="hero-dog-wrap"><view class="hero-blob"></view><image class="hero-dog" src="/assets/dog2.png" mode="widthFix" /><text class="hero-spark">✦</text></view>
+      <view class="streak"><text>坚持</text><text class="streak-num">{{streakDays}}</text><text>天</text></view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">选择今天要复述的材料</view>
+      <view class="section-desc">从下面 4 种方式中选一种，生成你今天的复述材料。</view>
+      <view class="option">
+        <view class="option-icon">↑</view>
+        <view class="option-body"><view class="option-title">微信文件导入</view><view class="option-hint">先点击右侧选择文件</view><view class="option-desc">从聊天文件中选择 Word / PDF 文件</view></view>
+        <button class="action" bindtap="chooseFile">选择</button>
+      </view>
+      <view class="option">
+        <view class="option-icon">⌾</view>
+        <view class="option-body"><view class="option-title">拍照/图片识别</view><view class="option-desc">拍照或上传图片，自动识别其中的文字。</view></view>
+        <button class="action" bindtap="chooseImage">识别</button>
+      </view>
+      <view class="option">
+        <view class="option-icon">▤</view>
+        <view class="option-body"><view class="option-title">粘贴一段文字</view><view class="option-desc">粘贴你今天刚看过的内容。</view></view>
+        <button class="action" bindtap="pasteText">粘贴</button>
+      </view>
+      <view class="option">
+        <view class="option-icon">↻</view>
+        <view class="option-body"><view class="option-title">随机生成材料</view><view class="option-desc">从知识库里随机抽取一段材料。</view></view>
+        <button class="action" bindtap="randomMaterial">生成</button>
+      </view>
+      <view wx:if="{{progress.visible}}" class="progress"><view class="progress-row"><text>{{progress.text}}</text><text class="progress-pct">{{progress.percent}}%</text></view><view class="progress-track"><view class="progress-fill" style="width: {{progress.percent}}%;"></view></view></view>
+    </view>
+
+    <view wx:if="{{material.visible}}" class="section">
+      <view class="section-title">今日材料</view>
+      <view class="material">
+        <view class="material-title">{{material.title}}</view>
+        <view wx:if="{{material.hidden}}" class="material-hidden">原文已隐藏。先用自己的话讲一遍，再回来对照。</view>
+        <view wx:else class="material-text">{{material.text}}</view>
+        <view class="material-tools"><button class="link-btn" bindtap="toggleMaterial">{{material.hidden ? '重新显示原文' : '开始复述并隐藏原文'}}</button></view>
+      </view>
+      <view class="recite">
+        <view class="section-title">复述你的理解</view>
+        <view class="section-desc">可以直接输入，也可以点击录音，用自己的话讲一遍。</view>
+        <textarea class="textarea" maxlength="2000" value="{{reciteText}}" bindinput="onReciteInput" placeholder="把你记住的内容讲出来……"></textarea>
+        <view class="recite-actions"><button bindtap="toggleRecording">{{recording ? '停止录音' : '开始录音'}}</button><button class="action primary" bindtap="submitRecite">提交评分</button></view>
+        <view wx:if="{{recording}}" class="recording"><view class="timer">{{recordTime}}</view><view class="wave"><block wx:for="{{waveBars}}" wx:key="index"><view class="wave-bar" style="height: {{item}}rpx;"></view></block></view><view class="section-desc">正在记录你的复述</view></view>
+      </view>
+    </view>
+
+    <view wx:if="{{loadingScore}}" class="section"><view class="section-title">AI 正在评分</view><view class="progress"><view class="progress-row"><text>正在分析重点、结构和表达</text><text class="progress-pct">{{scoreProgress}}%</text></view><view class="progress-track"><view class="progress-fill" style="width: {{scoreProgress}}%;"></view></view></view></view>
+
+    <view wx:if="{{report.visible}}" class="section report"><view class="section-title">本次复述结果</view><view class="score-hero"><view class="score-number">{{report.total}}</view><view class="score-label">综合得分</view></view><block wx:for="{{report.dimensions}}" wx:key="name"><view class="dimension"><view class="dimension-name">{{item.name}}</view><view class="dimension-track"><view class="dimension-fill" style="width: {{item.score * 10}}%;"></view></view><view class="dimension-value">{{item.score}}分</view></view></block><view class="card"><view class="card-title">参考复述</view><view class="card-copy">{{report.reference}}</view></view><view class="recite-actions"><button bindtap="saveRecord">保存并打卡</button><button class="action primary" bindtap="resetTraining">再练一次</button></view></view>
+  </view>
+
+  <view wx:if="{{modal}}" class="modal-mask"><view class="modal"><view class="modal-title">{{modal.title}}</view><view class="modal-desc">{{modal.desc}}</view><view class="modal-actions"><button bindtap="closeModal">知道了</button><button wx:if="{{modal.confirm}}" class="confirm" bindtap="modalAction">{{modal.confirm}}</button></view></view></view>
+</view>

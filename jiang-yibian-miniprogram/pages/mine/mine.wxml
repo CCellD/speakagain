@@ -1,0 +1,9 @@
+<view class="page">
+  <view class="topbar"><view class="brand"><text class="brand-title">讲一遍</text><image class="logo-dog" src="/assets/dog1.png" mode="contain" /></view><view class="subtitle">每天 5 分钟，看完<text class="underline">讲一遍</text>就记住。</view></view>
+  <view class="content">
+    <view class="profile"><view class="avatar"><image src="/assets/dog3.png" mode="aspectFill" /></view><view><view class="profile-name">杨畅</view><view class="profile-sub">已坚持 {{streakDays}} 天 · 每天 5 分钟</view></view></view>
+    <view class="section"><view class="section-title">训练提醒</view><view class="setting"><view class="setting-name">每日提醒</view><switch checked="{{reminderOn}}" color="#d4562c" bindchange="toggleReminder" /></view><view class="setting"><view class="setting-name">提醒时间</view><picker mode="time" value="{{reminderTime}}" start="06:00" end="23:00" bindchange="changeTime"><view class="setting-value">{{reminderTime}} ›</view></picker></view></view>
+    <view class="section"><view class="section-title">关于与隐私</view><view class="setting" bindtap="showAbout"><view class="setting-name">关于讲一遍</view><view class="setting-value">查看介绍 ›</view></view><view class="setting" bindtap="showPrivacy"><view class="setting-name">隐私说明</view><view class="setting-value">查看说明 ›</view></view></view>
+  </view>
+  <view wx:if="{{modal}}" class="modal-mask"><view class="modal"><view class="modal-title">{{modal.title}}</view><view class="modal-desc">{{modal.desc}}</view><view class="modal-actions"><button class="confirm" bindtap="closeModal">知道了</button></view></view></view>
+</view>
